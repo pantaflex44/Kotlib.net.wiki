@@ -17,7 +17,7 @@
 
 ## Utilisation
 
-Rendez-vous sur le Wiki pour de plus amples informations!
+Rendez-vous sur le [Wiki](https://github.com/pantaflex44/Kotlib.net/wiki) pour de plus amples informations!
 
 
 
