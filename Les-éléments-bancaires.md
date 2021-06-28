@@ -1,5 +1,3 @@
-# Les éléments bancaires
-
 ```c#
 Kotlib.Objects.Account.cs
 Kotlib.Objects.AccountList.cs
