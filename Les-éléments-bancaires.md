@@ -246,3 +246,31 @@ var wallet = new Wallet(name: "Mon portefeuille d'espèces",
 ```c#
 Kotlib.Objects.AccountList.cs
 ```
+
+`AccountList` représente une liste de type base `Account`. Elle permet la gestion complète de cette liste, et possède des fonctionnalités qui lui sont propres.
+
+`AccountList` est dérivée de `ObjectList`.
+
+```c#
+AccountList(IEnumerable<Account> items)
+```
+
+
+
+#### Propriétés
+
+- `Count` <small>*int*</small> : Nombre d'éléments dans la liste.
+- `IsReadOnly` <small>*bool*</small> : Liste en lecture seule.
+- `Items` <small>*List<Account>*</small> : Liste générique représentant la liste des éléments.
+
+
+
+#### Méthodes
+
+
+
+#### Evénements
+
+
+
+#### Utilisation
