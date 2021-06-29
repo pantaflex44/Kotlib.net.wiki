@@ -1,10 +1,10 @@
 ## Sommaire
 
 * [L'élément bancaire](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires/#l%C3%A9l%C3%A9ment-bancaire)
-    * [L'élément bancaire par défaut](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires#l%C3%A9l%C3%A9ment-bancaire-par-d%C3%A9faut)
-    * [Le compte bancaire](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires#le-compte-bancaire)
-    * [La carte de paiements](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires#la-carte-de-paiements)
-    * [Le portefeuille d'espèces](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires#le-portefeuille-desp%C3%A8ces)
+  * [L'élément bancaire par défaut](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires#l%C3%A9l%C3%A9ment-bancaire-par-d%C3%A9faut)
+  * [Le compte bancaire](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires#le-compte-bancaire)
+  * [La carte de paiements](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires#la-carte-de-paiements)
+  * [Le portefeuille d'espèces](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires#le-portefeuille-desp%C3%A8ces)
 
 * [Liste des éléments bancaires](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires#liste-des-%C3%A9l%C3%A9ments-bancaires)
 
@@ -24,6 +24,10 @@ Kotlib.Objects.Account.cs
 Account(string name, Identity owner)
 ```
 
+
+
+#### Propriétés
+
 - `AllowedCredit` <small>*double*</small> : Montant du découvert autorisé. Montant positif.
 - `Id` <small>*Guid*</small> : Identifiant unique.
 - `InitialAmount` <small>*double*</small> : Solde initial à la création de cet élément bancaire.
@@ -33,6 +37,20 @@ Account(string name, Identity owner)
 - `Owner` <small>*Identity*</small> : Identité du propriétaire.
 - `PartialAmount` <small>*double*</small> : Retourne le solde total des opérations associées.
 - `Paytypes` <small>*PaytypeList*</small> : Liste des moyens de paiements associés.
+
+
+
+#### Méthodes
+
+- `double PartialAmountAt(DateTime date, bool addInitialAmount = true)` : Calcule le solde des opérations liées à la date souhaitée, incluant ou non le solde initial.
+
+```c#
+account.PartialAmountAt(date: DateTime.Now, addInitialAmount: true);
+```
+
+
+
+#### Utilisation
 
 ```c#
 var me = new Identity(name: "Ma carte d'identité")
@@ -58,13 +76,6 @@ var account = new Account(name: "Mon élément bancaire",
 };
 ```
 
-- `double PartialAmountAt(DateTime date, bool addInitialAmount = true)` : Calcule le solde des opérations liées à la date souhaitée, incluant ou non le solde initial.
-
-```c#
-account.PartialAmountAt(date: DateTime.Now,
-                        addInitialAmount: true);
-```
-
 
 
 ### Le compte bancaire
@@ -75,10 +86,18 @@ account.PartialAmountAt(date: DateTime.Now,
 BankAccount(string name, Identity owner)
 ```
 
+
+
+#### Propriétés
+
 - `BankName` <small>*string*</small> : Nom de l'organisme bancaire.
 - `Bic` <small>*string*</small> : Code BIC.
 - `Contact` <small>*Identity*</small> : Identité du contact ou conseiller financier.
 - `Iban` <small>*string*</small> : Numéro IBAN.
+
+
+
+#### Utilisation
 
 ```c#
 var me = new Identity(name: "Ma carte d'identité")
@@ -134,7 +153,15 @@ var bankaccount = new BankAccount(name: "Mon compte en banque",
 Paycard(string name, Identity owner, BankCard card)
 ```
 
+
+
+#### Propriétés
+
 - `Card` <small>*BankCard*</small> : Informations de la carte de paiement.
+
+
+
+#### Utilisation
 
 ```c#
 var me = new Identity(name: "Ma carte d'identité")
@@ -176,8 +203,16 @@ var paycard = new Paycard(name: "Ma carte de paiement",
 Wallet(string name, Identity owner)
 ```
 
+
+
+#### Propriétés
+
 - `Electronic` <small>*bool*</small> : Portefeuille électronique.
 - ~~`AllowedCredit`~~ <small>*double*</small> : Non autorisé.
+
+
+
+#### Utilisation
 
 ```c#
 var me = new Identity(name: "Ma carte d'identité")
@@ -210,6 +245,3 @@ var wallet = new Wallet(name: "Mon portefeuille d'espèces",
 ```c#
 Kotlib.Objects.AccountList.cs
 ```
-
-
-
