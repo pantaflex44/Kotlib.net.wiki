@@ -1,11 +1,14 @@
+[TOC]
+
+## Elément bancaire
+
 ```c#
 Kotlib.Objects.Account.cs
-Kotlib.Objects.AccountList.cs
 ```
 
 
 
-## L'élément bancaire par défaut
+### L'élément bancaire par défaut
 
 `Account` représente un élément bancaire. C'est l'objet de base dont hérite les suivants. Il permet aussi à l'utilisateur de créer son propre type d'élément bancaire.
 
@@ -56,7 +59,7 @@ account.PartialAmountAt(date: DateTime.Now,
 
 
 
-## Le compte bancaire
+### Le compte bancaire
 
 `BankAccount` est dérivé de `Account` et représente un compte bancaire.
 
@@ -115,7 +118,7 @@ var bankaccount = new BankAccount(name: "Mon compte en banque",
 
 
 
-## La carte de paiements
+### La carte de paiements
 
 `Paycard` est dérivée de `Account` et représente une carte de paiement autonome (PCS, etc.)
 
@@ -157,7 +160,7 @@ var paycard = new Paycard(name: "Ma carte de paiement",
 
 
 
-## Le portefeuille d'espèces
+### Le portefeuille d'espèces
 
 `Wallet` est dérivé de `Account` et représente un porte monnaie, le fond d'une poche ou les économies sous le matelas de mamie.
 
@@ -191,4 +194,14 @@ var wallet = new Wallet(name: "Mon portefeuille d'espèces",
 	Electronic = false
 };
 ```
+
+
+
+## Liste des éléments bancaires
+
+```c#
+Kotlib.Objects.AccountList.cs
+```
+
+
 
