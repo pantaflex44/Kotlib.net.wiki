@@ -267,11 +267,11 @@ AccountList(IEnumerable<Account> items)
 
 - `void Add(Account item)` : Ajoute un nouvel élément bancaire.
 - `void Clear()` : Vide la liste des éléments bancaires.
-- `bool Contains(T item)` : Retourne `true` si élément bancaire existe, sinon, `false`.
+- `bool Contains(Account item)` : Retourne `true` si élément bancaire existe, sinon, `false`.
 - `void CopyTo(Account[] array, int arrayIndex)` : Copie une portion d'une liste d'éléments à partir de la position `arrayIndex`.
 - `IEnumerator<Account> GetEnumerator()` : Retourne un énumérateur.
 - `IEnumerator IEnumerable.GetEnumerator()` : Retourne un énumérateur.
-- `int IndexOf(T item)` : Retourne la position d'un élément bancaire dans la liste.
+- `int IndexOf(Account  item)` : Retourne la position d'un élément bancaire dans la liste.
 - `void Insert(int index, Account item)` : Insère un élément dans la liste à la position `index`.
 - `bool Remove(Account item)` : Supprime un élément bancaire.
 - `int RemoveAll(Predicate<Account> predicate)` : Supprime un ou plusieurs éléments bancaires en fonction des conditions `Linq` représentées par `predicate`. Retourne le nombre d'éléments supprimés.
