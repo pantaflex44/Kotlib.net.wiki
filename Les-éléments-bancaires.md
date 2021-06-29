@@ -45,10 +45,6 @@ Account(string name, Identity owner)
 
 - `double PartialAmountAt(DateTime date, bool addInitialAmount = true)` : Calcule le solde des opérations liées à la date souhaitée, incluant ou non le solde initial.
 
-```c#
-account.PartialAmountAt(date: DateTime.Now, addInitialAmount: true);
-```
-
 
 
 #### Utilisation
@@ -261,16 +257,36 @@ AccountList(IEnumerable<Account> items)
 
 - `Count` <small>*int*</small> : Nombre d'éléments dans la liste.
 - `IsReadOnly` <small>*bool*</small> : Liste en lecture seule.
-- `Items` <small>*List<Account>*</small> : Liste générique représentant la liste des éléments.
+- `Items` <small>*List&lt;Account&gt;*</small> : Liste générique représentant la liste des éléments.
+- ` Empty` <small>*AccountList*</small> : Nouvelle liste vide.
+- `Transfers` <small>*TransferList*</small> : Liste des transferts bancaires associés à cet élément.
 
 
 
 #### Méthodes
 
+- `void Add(Account item)` : Ajoute un nouvel élément bancaire.
+- `void Clear()` : Vide la liste des éléments bancaires.
+- `bool Contains(T item)` : Retourne `true` si élément bancaire existe, sinon, `false`.
+- `void CopyTo(Account[] array, int arrayIndex)` : Copie une portion d'une liste d'éléments à partir de la position `arrayIndex`.
+- `IEnumerator<Account> GetEnumerator()` : Retourne un énumérateur.
+- `IEnumerator IEnumerable.GetEnumerator()` : Retourne un énumérateur.
+- `int IndexOf(T item)` : Retourne la position d'un élément bancaire dans la liste.
+- `void Insert(int index, Account item)` : Insère un élément dans la liste à la position `index`.
+- `bool Remove(Account item)` : Supprime un élément bancaire.
+- `int RemoveAll(Predicate<Account> predicate)` : Supprime un ou plusieurs éléments bancaires en fonction des conditions `Linq` représentées par `predicate`. Retourne le nombre d'éléments supprimés.
+- `void RemoveAt(int index)` : Supprime un élément bancaire à la position `index`.
+- `void CleanTransfers()` : Vide la liste des transferts bancaires.
+- `static List<Tuple<string, string, Type>> GetAvaillableAccounts()` : Retourne une liste des types d'éléments bancaires inclus dans la librairie. Chaque élément de la liste est formé comme suit: `Tuple<string nom, string description, Type type>`, où `nom` représente la dénomination de l'élément bancaire, `description`, la description de l'élément nommé, et `type`, le type interne de l'élément bancaire.
+- `Account GetById(Guid id)` : Retourne un l'élément bancaire associé à l'identifiant unique `id` passé en paramètre.
+
 
 
 #### Evénements
 
+- `event AccountEventHandler AccountAddedEvent` : Se produit lorsqu'un élément a été ajouté à la liste.
+- `event AccountEventHandler AccountUpdatedEvent` : Se produit lorsqu'un élément a été modifié.
+- `event AccountEventHandler AccountRemovedEvent` : Se produit lorsqu'un élément a été supprimé.
 
 
-#### Utilisation
+
