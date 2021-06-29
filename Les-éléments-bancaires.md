@@ -135,7 +135,7 @@ var bankaccount = new BankAccount(name: "Mon compte en banque",
 	Bic = "CMCIFRPP",
 	Contact = new Identity(name: "Mon conseiller")
 	{
-        Address = "586 route de la soif, 98745 Rennes",
+	    Address = "586 route de la soif, 98745 Rennes",
 	    Forname = "Jean",
 	    Lastname = "Martin",
 	    Mail = "j.martin@cic.org",
