@@ -29,21 +29,21 @@ Account(string name, Identity owner)
 
 #### Propriétés
 
-- `AllowedCredit` <small>*double*</small> : Montant du découvert autorisé. Montant positif.
+- `AllowedCredit` <small>*decimal*</small> : Montant du découvert autorisé. Montant positif.
 - `Id` <small>*Guid*</small> : Identifiant unique.
-- `InitialAmount` <small>*double*</small> : Solde initial à la création de cet élément bancaire.
+- `InitialAmount` <small>*decimal*</small> : Solde initial à la création de cet élément bancaire.
 - `Name` <small>*string*</small> : Dénomination de l'élément bancaire.
 - `Note` <small>*string*</small> : Informations complémentaires libres.
 - `Operations` <small>*OperationList*</small> : Liste des opérations associées.
 - `Owner` <small>*Identity*</small> : Identité du propriétaire.
-- `PartialAmount` <small>*double*</small> : Retourne le solde total des opérations associées.
+- `PartialAmount` <small>*decimal*</small> : Retourne le solde total des opérations associées.
 - `Paytypes` <small>*PaytypeList*</small> : Liste des moyens de paiements associés.
 
 
 
 #### Méthodes
 
-- `double PartialAmountAt(DateTime date, bool addInitialAmount = true)` : Calcule le solde des opérations liées à la date souhaitée, incluant ou non le solde initial.
+- `decimal PartialAmountAt(DateTime date, bool addInitialAmount = true)` : Calcule le solde des opérations liées à la date souhaitée, incluant ou non le solde initial.
 
 
 
@@ -64,8 +64,8 @@ var me = new Identity(name: "Ma carte d'identité")
 var account = new Account(name: "Mon élément bancaire",
                           owner: me)
 {
-	AllowedCredit = 200d,
-	InitialAmount = 1300d,
+	AllowedCredit = 200m,
+	InitialAmount = 1300m,
 	Note = "Compte principal",
 	Owner = me,
 	Operations = OperationList.Empty,
@@ -111,8 +111,8 @@ var me = new Identity(name: "Ma carte d'identité")
 var bankaccount = new BankAccount(name: "Mon compte en banque",
                                   owner: me)
 {
-	AllowedCredit = 200d,
-	InitialAmount = 1300d,
+	AllowedCredit = 200m,
+	InitialAmount = 1300m,
 	Note = "Compte chèque",
 	Owner = me,
 	Operations = OperationList.Empty,
@@ -181,8 +181,8 @@ var paycard = new Paycard(name: "Ma carte de paiement",
 	                        Date = new CardDate(2025, 12)
                           })
 {
-	AllowedCredit = 0d,
-	InitialAmount = 2500d,
+	AllowedCredit = 0m,
+	InitialAmount = 2500m,
 	Note = "Compte N26",
 	Owner = me,
 	Operations = OperationList.Empty,
@@ -205,7 +205,7 @@ Wallet(string name, Identity owner)
 #### Propriétés
 
 - `Electronic` <small>*bool*</small> : Portefeuille électronique.
-- ~~`AllowedCredit`~~ <small>*double*</small> : Non autorisé.
+- ~~`AllowedCredit`~~ <small>*decimal*</small> : Non autorisé.
 
 
 
@@ -226,7 +226,7 @@ var me = new Identity(name: "Ma carte d'identité")
 var wallet = new Wallet(name: "Mon portefeuille d'espèces",
                         owner: me)
 {
-	InitialAmount = 10d,
+	InitialAmount = 10m,
 	Note = "Le fond de ma poche",
 	Owner = me,
 	Operations = OperationList.Empty,
@@ -267,11 +267,11 @@ AccountList(IEnumerable<Account> items)
 
 - `void Add(Account item)` : Ajoute un nouvel élément bancaire.
 - `void Clear()` : Vide la liste des éléments bancaires.
-- `bool Contains(Account item)` : Retourne `true` si élément bancaire existe, sinon, `false`.
+- `bool Contains(T item)` : Retourne `true` si élément bancaire existe, sinon, `false`.
 - `void CopyTo(Account[] array, int arrayIndex)` : Copie une portion d'une liste d'éléments à partir de la position `arrayIndex`.
 - `IEnumerator<Account> GetEnumerator()` : Retourne un énumérateur.
 - `IEnumerator IEnumerable.GetEnumerator()` : Retourne un énumérateur.
-- `int IndexOf(Account  item)` : Retourne la position d'un élément bancaire dans la liste.
+- `int IndexOf(T item)` : Retourne la position d'un élément bancaire dans la liste.
 - `void Insert(int index, Account item)` : Insère un élément dans la liste à la position `index`.
 - `bool Remove(Account item)` : Supprime un élément bancaire.
 - `int RemoveAll(Predicate<Account> predicate)` : Supprime un ou plusieurs éléments bancaires en fonction des conditions `Linq` représentées par `predicate`. Retourne le nombre d'éléments supprimés.
