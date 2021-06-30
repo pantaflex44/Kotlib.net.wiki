@@ -2,8 +2,6 @@
 
 # Kotlib.Net
 
-[TOC]
-
 ## Finances personnelles assistées par ordinateur.
 
 ***Librairie .Net pour la gestion assistée par ordinateur des finances personnelles.***
@@ -47,4 +45,14 @@ Kotlib.Net est sous Licence GNU/GPL v3.
 [Guide rapide](https://www.gnu.org/licenses/quick-guide-gplv3.fr.html) | [Licence](https://www.gnu.org/licenses/gpl-3.0.fr.html)
 
 <small>Copyright (C) 2020-2021 Christophe LEMOINE</small>
+
+
+
+## Les objets
+
+Kotlib.Net est découpée en plusieurs objets indépendants. Chaque objet contient un lot d'information et la structure nécessaire aux différents traitement appliqué par le dossier financier.
+
+* [Les éléments bancaires](https://github.com/pantaflex44/Kotlib.net/wiki/Les-%C3%A9l%C3%A9ments-bancaires)
+* [Les catégories](https://github.com/pantaflex44/Kotlib.net/wiki/Les-cat%C3%A9gories)
+
 
